@@ -1,6 +1,7 @@
 # No Post-Battle Spin
 
-[![Downloads (All Time)](https://img.shields.io/github/downloads/Tosox/wot-no-post-battle-spin/total.svg?label=Downloads%20(All%20Time))](https://github.com/Tosox/wot-no-post-battle-spin/releases) [![Downloads (Latest Release)](https://img.shields.io/github/downloads/Tosox/wot-no-post-battle-spin/latest/total.svg?label=Downloads%20(Latest%20Release))](https://github.com/Tosox/wot-no-post-battle-spin/releases/latest)
+[![Downloads (All Time)](https://img.shields.io/github/downloads/Tosox/wot-no-post-battle-spin/total.svg?label=Downloads%20(All%20Time))](https://github.com/Tosox/wot-no-post-battle-spin/releases)
+[![Downloads (Latest Release)](https://img.shields.io/github/downloads/Tosox/wot-no-post-battle-spin/latest/total.svg?label=Downloads%20(Latest%20Release))](https://github.com/Tosox/wot-no-post-battle-spin/releases/latest)
 
 ## 📜 Description
 
@@ -13,7 +14,7 @@ This mod fixes this phenomenon by stopping every tank once the battle is over.
 ## 🔧 Installation
 
 * Download the [latest release](https://github.com/Tosox/wot-no-post-battle-spin/releases/latest)
-* Drop the `.wotmod` into your game's mods folder: `World_of_Tanks_EU\mods\<version>\`
+* Drop the `.wotmod` into your game's mods folder: `<WoT folder>\mods\<version>\`
 * Launch the game
 
 ## 📝 Changelog
@@ -46,19 +47,6 @@ python build.py --install  # also copies it into the game's mods/<version> folde
 ```
 
 The mod is configured through `mod.json`.
-
-## ⚙️ How it works
-
-The mod patches `PlayerAvatar.__onArenaPeriodChange`. When the arena period
-changes to `AFTERBATTLE`, it walks every vehicle still alive in the arena and stops each one:
-
-* `filter.reset()`: clears the client-side motion extrapolation
-  that keeps remote tanks' hulls rotating after the server stops streaming updates
-* `filter.ignoreInputs`: freezes your own hull, which is driven by the still-running
-  local physics simulation
-* `filter.setTracksSpeed(...)`: zeroes the track speed
-* `trackScrollController.setData(None)`: clears the track-scroll texture, so the tracks stop
-* `customEffectManager.disableDefaultSelectors(...)`: disables the dirt/dust particle selectors thrown up by the tracks
 
 ## 📄 License
 
