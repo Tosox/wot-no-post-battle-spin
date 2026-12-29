@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.0.3
+* Let vehicles brake instead of freezing them
+
 ## v1.0.2
 * Make use of g_playerEvents.onArenaPeriodChange instead
 
